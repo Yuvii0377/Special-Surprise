@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise for You 💖</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffb3ba, #ffdfba); /* Soft pink gradient */
+            color: #d63384; /* Pinkish text */
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden; /* Prevent scrolling */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 90%;
+            margin: 0 auto;
+        }
+        h1, h2, p {
+            margin: 10px 0;
+        }
+        button {
+            background: #ff69b4; /* Hot pink */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        .hidden {
+            display: none;
+        }
+        .slide {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .slide.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        .emoji {
+            font-size: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial Question -->
+        <div id="question1">
+            <h1>Are you the special one? 💕</h1>
+            <button onclick="nextQuestion()">Yes! 😍</button>
+        </div>
+
+        <!-- Second Question -->
+        <div id="question2" class="hidden">
+            <h1>Do you know him? 😉</h1>
+            <button onclick="startSlideshow()">Yes, he's my bestie 😊</button>
+            <button onclick="startSlideshow()">Haan, main jaanti hoon usse 💖</button>
+            <button onclick="startSlideshow()">Thoda thoda pata hai 🤔</button>
+            <button onclick="startSlideshow()">Nahi, kaun hai? 😅</button>
+        </div>
+
+        <!-- Slideshow Main Page -->
+        <div id="slideshow" class="hidden">
+            <div class="slide show" id="slide1">
+                <h1>Welcome madam ji! 😊💕</h1>
+                <p>Click anywhere to continue... 👆</p>
+            </div>
+            <div class="slide" id="slide2">
+                <h2>I just wanted to say... 🌸</h2>
+                <p>You are amazing ji! Your smile lights up everything. 😘</p>
+                <p>Click to appreciate more... 💖</p>
+            </div>
+            <div class="slide" id="slide3">
+                <h2>Your eyes are my favorite! 👀💖</h2>
+                <p>I love your eyes, they sparkle like stars, and I love how they light up when you talk. ✨😍</p>
+                <p>Click for more love... 😍</p>
+            </div>
+            <div class="slide" id="slide4">
+                <h2>My favourite moment with her is every moment! ⏳❤️</h2>
+                <p>From our chats to just being around, it's all special. You care so much, and that means the world. 🌟</p>
+                <p>Click for more... 💕</p>
+            </div>
+            <div class="slide" id="slide5">
+                <h2>You are not toxic, you are cuteeeeie! 😢💖</h2>
+                <p>Madam ji, maharani, you make me emotional in the best way. You're so sweet and caring! 😘</p>
+                <p>Click for a special line... 🌹</p>
+            </div>
+            <div class="slide" id="slide6">
+                <h2>A special line for you! 🎶💕</h2>
+                <p>I know that in this city, there are thousands of crazy lovers, thousands of mad ones, but no one like us! 😍✨</p>
+                <p>Click for a virtual hug... 🤗</p>
+            </div>
+            <div class="slide" id="slide7">
+                <h2>Virtual hug for you, maharani! 🤗💕</h2>
+                <p>Are you gonna call now??? 📞😉</p>
+                <button onclick="showHearts()">Ofcourse! 💖</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Hearts Container -->
+    <div class="hearts" id="heartsContainer"></div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function nextQuestion() {
+            document.getElementById('question1').classList.add('hidden');
+            document.getElementById('question2').classList.remove('hidden');
+        }
+
+        function startSlideshow() {
+            document.getElementById('question2').classList.add('hidden');
+            document.getElementById('slideshow').classList.remove('hidden');
+            // Add click listener to advance slides
+            document.body.addEventListener('click', advanceSlide);
+        }
+
+        function advanceSlide() {
+            if (currentSlide < slides.length - 1) {
+                slides[currentSlide].classList.remove('show');
+                currentSlide++;
+                slides[currentSlide].classList.add('show');
+            }
+        }
+
+        function showHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000); // Remove after animation
+            }
+        }
+    </script>
+</body>
+</html>
